@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OfferteCibo Locali: trova le offerte di cibo nei locali vicini a Trento. Locali, sconto e orario dell'offerta, con distanze reali.">
+  <meta name="theme-color" content="#e8590c">
+  <title>OfferteCibo Locali · Offerte di cibo vicino a te</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%94%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="OfferteCibo Locali, torna all'inizio">
+        <span class="brand-mark" aria-hidden="true">🍔</span>
+        <span class="brand-text"><strong>OfferteCibo</strong><small>Locali · Trento</small></span>
+      </a>
+      <button id="locate-btn" class="btn-locate" type="button" aria-label="Usa la mia posizione per calcolare le distanze">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="locate-label">Usa la mia posizione</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Mangia bene, spendi meno</p>
+      <h1 id="hero-title">Le offerte di cibo <span>vicine a te</span></h1>
+      <p class="hero-sub">Scopri locali, sconto e orario delle offerte a Trento. Filtra per categoria e trova subito la pausa giusta.</p>
+      <div class="hero-stats" id="hero-stats" aria-live="polite"></div>
+      <p class="location-note" id="location-note">Distanze calcolate dal centro di Trento (Piazza Duomo).</p>
+    </section>
+
+    <section class="controls" aria-label="Cerca e filtra le offerte">
+      <div class="search-row">
+        <label class="search-box">
+          <span class="sr-only">Cerca un locale, un piatto o una categoria</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search-input" type="search" placeholder="Cerca locale, piatto o categoria…" autocomplete="off">
+        </label>
+        <button id="fav-filter" class="fav-filter-btn" type="button" aria-pressed="false">♥ Preferiti <span class="count" id="fav-count">0</span></button>
+      </div>
+      <div class="chips" id="category-chips" role="group" aria-label="Filtra per categoria"></div>
+      <div class="filter-row">
+        <label class="toggle">
+          <input type="checkbox" id="active-filter" checked>
+          <span class="switch" aria-hidden="true"></span>
+          <span>Solo offerte attive ora</span>
+        </label>
+        <label class="sort-box">
+          <span>Ordina per</span>
+          <select id="sort-select">
+            <option value="distance">Distanza</option>
+            <option value="discount">Sconto maggiore</option>
+            <option value="price">Prezzo più basso</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-head">
+        <h2 id="results-title">Offerte vicino a te</h2>
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+      </div>
+      <div class="deals-grid" id="deals-grid"></div>
+      <div class="empty-state" id="empty-state" hidden></div>
+    </section>
+  </main>
+
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-venue">
+    <button id="dialog-close" class="dialog-close" type="button" aria-label="Chiudi i dettagli">✕</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 OfferteCibo Locali · Progetto per Matthias Dantone, ITT Buonarroti Trento</span>
+      <span>Dati dimostrativi: le offerte sono di esempio. Nessun dato personale raccolto.</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
